@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS DIGITAL — Luxury Web Experiences</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  AGREEMENT POPUP                                           -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="agreementOverlay" class="agreement-overlay">
+    <div class="agreement-box">
+      <div class="agreement-glow"></div>
+      <div class="agreement-header">
+        <div class="agreement-logo">NEXUS<span>DIGITAL</span></div>
+        <div class="agreement-badge">SECURE ENTRY</div>
+      </div>
+      <h2 class="agreement-title" data-en="Platform Access Agreement" data-ar="اتفاقية الوصول للمنصة">Platform Access Agreement</h2>
+      <p class="agreement-subtitle" data-en="Please read and accept before entering" data-ar="يرجى القراءة والموافقة قبل الدخول">Please read and accept before entering</p>
+      <div class="agreement-scroll">
+        <div class="agreement-text">
+          <p><strong>§1 — Data Collection &amp; Security</strong><br/>
+          This platform may securely collect and store visitor data including full name, phone number, browser information, device details, and interaction activity. This data is used exclusively for security purposes, service continuity, and customer experience improvement.</p>
+          <p><strong>§2 — Data Protection</strong><br/>
+          All collected visitor data is fully protected under strict confidentiality protocols and is accessible only by the authorized website administrator. Your information will never be sold, shared, or disclosed to third parties.</p>
+          <p><strong>§3 — Intellectual Property</strong><br/>
+          All website designs, animations, branding elements, source code, visual assets, and digital experiences presented on this platform are the exclusive intellectual property of NEXUS DIGITAL. Any attempt to copy, reproduce, redistribute, modify, resell, or reverse-engineer any element of this platform may result in immediate legal action and copyright infringement claims.</p>
+          <p><strong>§4 — Analytics &amp; Tracking</strong><br/>
+          This platform employs visitor analytics and behavioral tracking systems for security monitoring and continuous service improvement. By accessing this platform, you consent to such tracking in accordance with applicable privacy regulations.</p>
+          <p><strong>§5 — Prohibited Activity</strong><br/>
+          Any fraudulent activity, unauthorized access attempts, misuse of platform services, or violation of these terms may result in permanent restriction from the platform and potential legal accountability.</p>
+          <p><strong>§6 — Acceptance</strong><br/>
+          Continued use of this platform constitutes full and unconditional acceptance of all privacy policies, terms of service, and platform agreements stated herein.</p>
+        </div>
+      </div>
+      <div class="agreement-actions">
+        <button class="btn-accept" id="acceptBtn"><span data-en="Accept &amp; Enter" data-ar="قبول والدخول">Accept &amp; Enter</span></button>
+        <button class="btn-decline" id="declineBtn">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  VISITOR REGISTRATION POPUP                                -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="registrationOverlay" class="registration-overlay hidden">
+    <div class="registration-box">
+      <div class="reg-glow"></div>
+      <div class="reg-icon">◈</div>
+      <h2 class="reg-title" data-en="Identity Verification" data-ar="التحقق من الهوية">Identity Verification</h2>
+      <p class="reg-subtitle" data-en="Secure access requires brief identification" data-ar="الوصول الآمن يتطلب تعريفاً مختصراً">Secure access requires brief identification</p>
+      <form id="registrationForm" class="reg-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="visitorName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="visitorPhone" placeholder="+1 (000) 000-0000" required />
+        </div>
+        <button type="submit" class="btn-enter">Enter Platform</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  MAIN SITE                                                 -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="mainSite" class="hidden">
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo">NEXUS<span>DIGITAL</span></div>
+      <ul class="nav-links">
+        <li><a href="#hero" data-en="Home" data-ar="الرئيسية">Home</a></li>
+        <li><a href="#services" data-en="Services" data-ar="خدماتنا">Services</a></li>
+        <li><a href="#preview" data-en="Preview" data-ar="معاينة">Preview</a></li>
+        <li><a href="#pricing" data-en="Pricing" data-ar="الأسعار">Pricing</a></li>
+        <li><a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">AR</button>
+      <div class="nav-hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="hero">
+      <div class="hero-video-wrap">
+        <video autoplay muted loop playsinline class="hero-video" id="heroVideo">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-seen-from-the-heights-in-a-sunset-26070-large.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-scanlines"></div>
+      </div>
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal-up">NEXUS DIGITAL — EST. 2024</div>
+        <h1 class="hero-headline">
+          <span class="line reveal-up delay-1">Crafting The</span>
+          <span class="line reveal-up delay-2">Future Of Digital</span>
+          <span class="line reveal-up delay-3 gold">Presence</span>
+        </h1>
+        <p class="hero-sub reveal-up delay-4">Luxury web experiences engineered for the elite.<br/>Where technology meets artistry.</p>
+        <div class="hero-cta reveal-up delay-5">
+          <a href="#pricing" class="btn-primary">Explore Packages</a>
+          <a href="#preview" class="btn-ghost">Live Preview</a>
+        </div>
+        <div class="hero-stats reveal-up delay-6">
+          <div class="stat"><span class="stat-num" data-target="240">0</span><span class="stat-label">Projects Delivered</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-label">% Client Satisfaction</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num" data-target="15">0</span><span class="stat-label">Countries Served</span></div>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>SCROLL</span>
+      </div>
+      <div class="hero-3d-orb" id="heroOrb"></div>
+    </section>
+
+    <!-- ─── MARQUEE ─── -->
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span>LUXURY DESIGN</span><span class="dot">◆</span>
+        <span>CINEMATIC EXPERIENCE</span><span class="dot">◆</span>
+        <span>PREMIUM DEVELOPMENT</span><span class="dot">◆</span>
+        <span>ELITE BRANDING</span><span class="dot">◆</span>
+        <span>FUTURISTIC UI/UX</span><span class="dot">◆</span>
+        <span>WORLD-CLASS QUALITY</span><span class="dot">◆</span>
+        <span>LUXURY DESIGN</span><span class="dot">◆</span>
+        <span>CINEMATIC EXPERIENCE</span><span class="dot">◆</span>
+        <span>PREMIUM DEVELOPMENT</span><span class="dot">◆</span>
+        <span>ELITE BRANDING</span><span class="dot">◆</span>
+        <span>FUTURISTIC UI/UX</span><span class="dot">◆</span>
+        <span>WORLD-CLASS QUALITY</span><span class="dot">◆</span>
+      </div>
+    </div>
+
+    <!-- ─── SERVICES ─── -->
+    <section class="services" id="services">
+      <div class="section-label">OUR EXPERTISE</div>
+      <h2 class="section-title reveal-up">What We <span class="gold">Engineer</span></h2>
+      <p class="section-sub reveal-up">Every pixel crafted with intention. Every interaction designed to impress.</p>
+      <div class="services-grid">
+        <div class="service-card reveal-up">
+          <div class="service-icon">⬡</div>
+          <h3>Cinematic Web Design</h3>
+          <p>Film-quality visual experiences that captivate and convert. Your brand deserves nothing less than extraordinary.</p>
+        </div>
+        <div class="service-card reveal-up delay-1">
+          <div class="service-icon">◈</div>
+          <h3>Premium Development</h3>
+          <p>Engineered with cutting-edge technology. Blazing fast, flawlessly responsive, and built to scale.</p>
+        </div>
+        <div class="service-card reveal-up delay-2">
+          <div class="service-icon">⬟</div>
+          <h3>E-Commerce Systems</h3>
+          <p>Full payment integration, product management, and order systems that drive revenue at scale.</p>
+        </div>
+        <div class="service-card reveal-up delay-3">
+          <div class="service-icon">◉</div>
+          <h3>Brand Identity</h3>
+          <p>Cohesive luxury branding that positions you as the definitive authority in your industry.</p>
+        </div>
+        <div class="service-card reveal-up delay-4">
+          <div class="service-icon">⬢</div>
+          <h3>Admin Dashboards</h3>
+          <p>Powerful private control panels giving you complete command over your digital empire.</p>
+        </div>
+        <div class="service-card reveal-up delay-5">
+          <div class="service-icon">◎</div>
+          <h3>API &amp; Integrations</h3>
+          <p>Seamless connections to payment gateways, social platforms, CRMs, and custom APIs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── LIVE PREVIEW SECTION ─── -->
+    <section class="preview-section" id="preview">
+      <div class="preview-bg-glow"></div>
+      <div class="section-label">TRANSPARENCY FIRST</div>
+      <h2 class="section-title reveal-up">Live Preview <span class="gold">Before Payment</span></h2>
+      <p class="section-sub reveal-up">We believe in complete transparency. Every client receives a fully functional live preview of their custom website before any final payment is made. See exactly what you're getting — no surprises, no compromises.</p>
+      <div class="preview-features">
+        <div class="preview-feat reveal-up">
+          <div class="pf-icon">01</div>
+          <h4>Request Your Build</h4>
+          <p>Choose your package and share your vision. We begin crafting immediately.</p>
+        </div>
+        <div class="preview-arrow">→</div>
+        <div class="preview-feat reveal-up delay-1">
+          <div class="pf-icon">02</div>
+          <h4>Receive Live Preview</h4>
+          <p>Within the agreed timeline, receive a fully live, interactive preview link.</p>
+        </div>
+        <div class="preview-arrow">→</div>
+        <div class="preview-feat reveal-up delay-2">
+          <div class="pf-icon">03</div>
+          <h4>Approve &amp; Pay</h4>
+          <p>Only after your full satisfaction and approval do we process final payment.</p>
+        </div>
+        <div class="preview-arrow">→</div>
+        <div class="preview-feat reveal-up delay-3">
+          <div class="pf-icon">04</div>
+          <h4>Full Delivery</h4>
+          <p>Complete handover with all files, credentials, and ongoing support.</p>
+        </div>
+      </div>
+      <div class="preview-guarantee reveal-up">
+        <div class="guarantee-badge">◆ 100% SATISFACTION GUARANTEE ◆</div>
+        <p>If you're not completely satisfied with the preview, we revise until you are — at no extra cost.</p>
+      </div>
+    </section>
+
+    <!-- ─── PRICING ─── -->
+    <section class="pricing" id="pricing">
+      <div class="section-label">INVESTMENT TIERS</div>
+      <h2 class="section-title reveal-up">Choose Your <span class="gold">Package</span></h2>
+      <p class="section-sub reveal-up">Three tiers of excellence. Each one a masterpiece in its own right.</p>
+      <div class="pricing-grid">
+
+        <!-- STARTER -->
+        <div class="pricing-card reveal-up" data-package="starter">
+          <div class="card-glow starter-glow"></div>
+          <div class="card-tier">TIER I</div>
+          <div class="card-price">$<span>100</span></div>
+          <div class="card-name">Starter</div>
+          <div class="card-tagline">Clean. Professional. Impactful.</div>
+          <div class="card-desc">
+            <div class="desc-item"><span class="desc-icon">🖥️</span><span>صفحة واحدة أنيقة تعرض نشاطك التجاري أو الشخصي بشكل احترافي كامل</span></div>
+            <div class="desc-item"><span class="desc-icon">📱</span><span>تصميم متجاوب 100% يعمل بشكل مثالي على الجوال والتابلت والكمبيوتر</span></div>
+            <div class="desc-item"><span class="desc-icon">✨</span><span>انيميشن سلس وتأثيرات بصرية راقية تجعل الزوار يتوقفون ويتفاعلون</span></div>
+            <div class="desc-item"><span class="desc-icon">📞</span><span>قسم تواصل مباشر مع روابط لجميع منصات التواصل الاجتماعي</span></div>
+            <div class="desc-item"><span class="desc-icon">⚡</span><span>سرعة تحميل عالية وأداء محسّن لمحركات البحث SEO</span></div>
+            <div class="desc-item"><span class="desc-icon">🎨</span><span>ألوان وخطوط مخصصة تعكس هوية علامتك التجارية بدقة</span></div>
+          </div>
+          <ul class="card-features">
+            <li>✦ Personal / Business Showcase</li>
+            <li>✦ Company Introduction Section</li>
+            <li>✦ About &amp; Story Section</li>
+            <li>✦ Product / Service Details</li>
+            <li>✦ Social Media Integration</li>
+            <li>✦ Mobile Responsive Design</li>
+            <li>✦ Elegant Premium Layout</li>
+            <li>✦ Smooth Animations</li>
+            <li>✦ Contact Section</li>
+            <li>✦ Live Preview Before Payment</li>
+          </ul>
+          <button class="btn-package" onclick="openPackagePreview('starter')">View Preview</button>
+        </div>
+
+        <!-- PROFESSIONAL -->
+        <div class="pricing-card featured reveal-up delay-1" data-package="professional">
+          <div class="card-glow pro-glow"></div>
+          <div class="card-popular">MOST POPULAR</div>
+          <div class="card-tier">TIER II</div>
+          <div class="card-price">$<span>250</span></div>
+          <div class="card-name">Professional</div>
+          <div class="card-tagline">Advanced. Cinematic. Powerful.</div>
+          <div class="card-desc">
+            <div class="desc-item"><span class="desc-icon">🎬</span><span>مقدمة سينمائية احترافية بانيميشن مذهل تشبه مواقع الشركات العالمية الكبرى</span></div>
+            <div class="desc-item"><span class="desc-icon">🛒</span><span>أزرار شراء وطلب مباشرة تحول الزوار إلى عملاء فعليين بضغطة واحدة</span></div>
+            <div class="desc-item"><span class="desc-icon">💬</span><span>تكامل مباشر مع واتساب وإنستغرام وماسنجر للتواصل الفوري مع العملاء</span></div>
+            <div class="desc-item"><span class="desc-icon">🎭</span><span>تأثيرات تمرير تفاعلية وانتقالات سينمائية تجعل تجربة التصفح لا تُنسى</span></div>
+            <div class="desc-item"><span class="desc-icon">🏆</span><span>تصميم UI/UX متقدم يضاهي أفضل المواقع العالمية في الجودة والاحترافية</span></div>
+            <div class="desc-item"><span class="desc-icon">📊</span><span>عرض منتجاتك وخدماتك بطريقة بصرية جذابة تزيد من معدل التحويل</span></div>
+          </div>
+          <ul class="card-features">
+            <li>✦ Everything in Starter</li>
+            <li>✦ Professional Animated Intro</li>
+            <li>✦ Advanced UI/UX Design</li>
+            <li>✦ Cinematic Transitions</li>
+            <li>✦ Interactive Scrolling Effects</li>
+            <li>✦ WhatsApp Integration</li>
+            <li>✦ Instagram Integration</li>
+            <li>✦ Messenger Integration</li>
+            <li>✦ Purchase / CTA Buttons</li>
+            <li>✦ Premium Motion Effects</li>
+            <li>✦ Advanced Dynamic Layouts</li>
+            <li>✦ Modern Business Branding</li>
+          </ul>
+          <button class="btn-package featured-btn" onclick="openPackagePreview('professional')">View Preview</button>
+        </div>
+
+        <!-- ELITE -->
+        <div class="pricing-card elite-card reveal-up delay-2" data-package="elite">
+          <div class="card-glow elite-glow"></div>
+          <div class="card-tier">TIER III</div>
+          <div class="card-price">$<span>500</span></div>
+          <div class="card-name">Elite</div>
+          <div class="card-tagline">World-Class. Unstoppable. Legendary.</div>
+          <div class="card-desc">
+            <div class="desc-item"><span class="desc-icon">💳</span><span>دفع إلكتروني مباشر عبر الموقع بـ Visa وMastercard — استقبل مدفوعاتك فوراً</span></div>
+            <div class="desc-item"><span class="desc-icon">📦</span><span>نظام إدارة منتجات وطلبات متكامل — أضف وعدّل وتتبع كل شيء من لوحة تحكمك</span></div>
+            <div class="desc-item"><span class="desc-icon">🔐</span><span>نظام تسجيل دخول آمن للعملاء مع حماية متقدمة وصلاحيات مخصصة</span></div>
+            <div class="desc-item"><span class="desc-icon">📈</span><span>تحليلات متقدمة في الوقت الفعلي — تعرف من يزور موقعك وماذا يفعل</span></div>
+            <div class="desc-item"><span class="desc-icon">🔗</span><span>تكامل مع APIs خارجية وقواعد بيانات وأنظمة إدارة المحتوى</span></div>
+            <div class="desc-item"><span class="desc-icon">🌐</span><span>نظام خلفي Backend كامل يدعم آلاف المستخدمين المتزامنين بأداء عالٍ</span></div>
+          </div>
+          <ul class="card-features">
+            <li>✦ Everything in Professional</li>
+            <li>✦ Ultra-Cinematic Premium Intro</li>
+            <li>✦ Visa / Mastercard Payment</li>
+            <li>✦ Custom Client Dashboard</li>
+            <li>✦ Full Admin Panel</li>
+            <li>✦ Product Management System</li>
+            <li>✦ Order Management System</li>
+            <li>✦ Advanced Analytics</li>
+            <li>✦ Secure Authentication</li>
+            <li>✦ Database Integration</li>
+            <li>✦ Full Backend System</li>
+            <li>✦ API Integrations</li>
+            <li>✦ Real-Time Interactions</li>
+            <li>✦ Advanced Security Systems</li>
+            <li>✦ Multi-Platform Integrations</li>
+          </ul>
+          <button class="btn-package elite-btn" onclick="openPackagePreview('elite')">View Preview</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── PACKAGE PREVIEW MODAL ─── -->
+    <div id="packageModal" class="package-modal hidden">
+      <div class="modal-backdrop" onclick="closePackagePreview()"></div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closePackagePreview()">✕</button>
+        <div class="modal-glow" id="modalGlow"></div>
+        <div class="modal-header">
+          <div class="modal-tier" id="modalTier"></div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-price" id="modalPrice"></p>
+        </div>
+        <div class="modal-preview-screen">
+          <div class="preview-browser">
+            <div class="browser-bar">
+              <span class="browser-dot red"></span>
+              <span class="browser-dot yellow"></span>
+              <span class="browser-dot green"></span>
+              <div class="browser-url" id="browserUrl">nexusdigital.com/preview</div>
+            </div>
+            <div class="browser-content" id="browserContent">
+              <!-- Dynamic preview content injected by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-cta">
+          <a href="#contact" class="btn-primary" onclick="closePackagePreview()">Order This Package</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROCESS ─── -->
+    <section class="process-section">
+      <div class="section-label">HOW IT WORKS</div>
+      <h2 class="section-title reveal-up">The <span class="gold">Process</span></h2>
+      <div class="process-timeline">
+        <div class="process-step reveal-up">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Discovery Call</h4>
+            <p>We understand your vision, goals, and brand identity in depth.</p>
+          </div>
+        </div>
+        <div class="process-step reveal-up delay-1">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Design &amp; Build</h4>
+            <p>Our team crafts your bespoke digital experience with precision.</p>
+          </div>
+        </div>
+        <div class="process-step reveal-up delay-2">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Live Preview</h4>
+            <p>You receive a fully functional preview before any payment.</p>
+          </div>
+        </div>
+        <div class="process-step reveal-up delay-3">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Launch &amp; Support</h4>
+            <p>Full deployment with ongoing premium support and maintenance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS ─── -->
+    <section class="testimonials-section">
+      <div class="section-label">CLIENT VOICES</div>
+      <h2 class="section-title reveal-up">What Our <span class="gold">Clients Say</span></h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal-up">
+          <div class="t-stars">★★★★★</div>
+          <p>"NEXUS DIGITAL transformed our brand completely. The website they built is beyond anything we imagined. Pure luxury."</p>
+          <div class="t-author">
+            <div class="t-avatar">AK</div>
+            <div><strong>Alexander K.</strong><br/><small>CEO, Apex Ventures</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal-up delay-1">
+          <div class="t-stars">★★★★★</div>
+          <p>"The Elite package was worth every penny. Our online store now processes thousands in sales daily. Exceptional work."</p>
+          <div class="t-author">
+            <div class="t-avatar">SM</div>
+            <div><strong>Sofia M.</strong><br/><small>Founder, Lumière Boutique</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal-up delay-2">
+          <div class="t-stars">★★★★★</div>
+          <p>"The live preview feature gave us complete confidence. We saw exactly what we were getting before paying. Brilliant."</p>
+          <div class="t-author">
+            <div class="t-avatar">JR</div>
+            <div><strong>James R.</strong><br/><small>Director, Obsidian Group</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section class="contact-section" id="contact">
+      <div class="contact-bg-glow"></div>
+      <div class="section-label">GET IN TOUCH</div>
+      <h2 class="section-title reveal-up">Start Your <span class="gold">Project</span></h2>
+      <p class="section-sub reveal-up">Ready to elevate your digital presence? Let's create something extraordinary together.</p>
+      <div class="contact-grid">
+        <div class="contact-info reveal-up">
+          <div class="contact-item">
+            <div class="ci-icon">◈</div>
+            <div>
+              <strong>WhatsApp</strong>
+              <p>+20 155 140 6032</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">◉</div>
+            <div>
+              <strong>Email</strong>
+              <p>hello@shehabhashim436.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">⬡</div>
+            <div>
+              <strong>Instagram</strong>
+              <p>@shehabhashim436</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="https://wa.me/201551406032" class="social-btn" target="_blank">WhatsApp</a>
+            <a href="https://instagram.com/shehabhashim436" class="social-btn" target="_blank">Instagram</a>
+            <a href="https://m.me/shehabhashim436" class="social-btn" target="_blank">Messenger</a>
+          </div>
+        </div>
+        <form class="contact-form reveal-up delay-1" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Package Interest</label>
+            <select>
+              <option value="">Select a package</option>
+              <option value="starter">Starter — $100</option>
+              <option value="professional">Professional — $250</option>
+              <option value="elite">Elite — $500</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Project Details</label>
+            <textarea placeholder="Tell us about your vision..." rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-logo">NEXUS<span>DIGITAL</span></div>
+        <p class="footer-tagline">Luxury Web Experiences Beyond Imagination</p>
+        <div class="footer-links">
+          <a href="#hero">Home</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 NEXUS DIGITAL. All rights reserved. All designs, code, and content are protected intellectual property.</p>
+        <p class="footer-legal">Unauthorized reproduction or distribution is strictly prohibited and subject to legal action.</p>
+      </div>
+    </footer>
+
+  </div><!-- /mainSite -->
+
+  <!-- CURSOR -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- LOADING SCREEN -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">NEXUS<span>DIGITAL</span></div>
+    <div class="loading-bar"><div class="loading-progress" id="loadingProgress"></div></div>
+    <div class="loading-text" id="loadingText">Initializing Experience...</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
