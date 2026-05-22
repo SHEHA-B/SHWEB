@@ -539,6 +539,31 @@ const translations = {
     'contact-ig': 'Instagram',
     // Most popular
     'most-popular': 'MOST POPULAR',
+    // Package desc items
+    'starter-desc': [
+      ['🖥️', 'A single elegant page showcasing your business or personal brand in a fully professional way'],
+      ['📱', '100% responsive design that works perfectly on mobile, tablet, and desktop'],
+      ['✨', 'Smooth animations and premium visual effects that make visitors stop and engage'],
+      ['📞', 'Direct contact section with links to all your social media platforms'],
+      ['⚡', 'High loading speed and SEO-optimized performance for search engines'],
+      ['🎨', 'Custom colors and fonts that accurately reflect your brand identity']
+    ],
+    'pro-desc': [
+      ['🎬', 'Professional cinematic intro with stunning animations similar to top global company websites'],
+      ['🛒', 'Buy and order buttons that convert visitors into real customers with one click'],
+      ['💬', 'Direct integration with WhatsApp, Instagram, and Messenger for instant client communication'],
+      ['🎭', 'Interactive scroll effects and cinematic transitions that make browsing unforgettable'],
+      ['🏆', 'Advanced UI/UX design that rivals the best websites globally in quality and professionalism'],
+      ['📊', 'Showcase your products and services visually in a way that increases conversion rates']
+    ],
+    'elite-desc': [
+      ['💳', 'Direct online payment via Visa and Mastercard — receive payments instantly through your site'],
+      ['📦', 'Full product and order management system — add, edit, and track everything from your dashboard'],
+      ['🔐', 'Secure client login system with advanced protection and custom permissions'],
+      ['📈', 'Advanced real-time analytics — know who visits your site and what they do'],
+      ['🔗', 'Integration with external APIs, databases, and content management systems'],
+      ['🌐', 'Full backend system supporting thousands of simultaneous users with high performance']
+    ],
   },
   ar: {
     loadingText: ['جارٍ تهيئة التجربة...','تحميل الملفات...','ضبط الفخامة...','لحظات قليلة...','أهلاً بك.'],
@@ -623,6 +648,30 @@ const translations = {
     'contact-email': 'البريد الإلكتروني',
     'contact-ig': 'إنستغرام',
     'most-popular': 'الأكثر طلباً',
+    'starter-desc': [
+      ['🖥️', 'صفحة واحدة أنيقة تعرض نشاطك التجاري أو الشخصي بشكل احترافي كامل'],
+      ['📱', 'تصميم متجاوب 100% يعمل بشكل مثالي على الجوال والتابلت والكمبيوتر'],
+      ['✨', 'انيميشن سلس وتأثيرات بصرية راقية تجعل الزوار يتوقفون ويتفاعلون'],
+      ['📞', 'قسم تواصل مباشر مع روابط لجميع منصات التواصل الاجتماعي'],
+      ['⚡', 'سرعة تحميل عالية وأداء محسّن لمحركات البحث SEO'],
+      ['🎨', 'ألوان وخطوط مخصصة تعكس هوية علامتك التجارية بدقة']
+    ],
+    'pro-desc': [
+      ['🎬', 'مقدمة سينمائية احترافية بانيميشن مذهل تشبه مواقع الشركات العالمية الكبرى'],
+      ['🛒', 'أزرار شراء وطلب مباشرة تحول الزوار إلى عملاء فعليين بضغطة واحدة'],
+      ['💬', 'تكامل مباشر مع واتساب وإنستغرام وماسنجر للتواصل الفوري مع العملاء'],
+      ['🎭', 'تأثيرات تمرير تفاعلية وانتقالات سينمائية تجعل تجربة التصفح لا تُنسى'],
+      ['🏆', 'تصميم UI/UX متقدم يضاهي أفضل المواقع العالمية في الجودة والاحترافية'],
+      ['📊', 'عرض منتجاتك وخدماتك بطريقة بصرية جذابة تزيد من معدل التحويل']
+    ],
+    'elite-desc': [
+      ['💳', 'دفع إلكتروني مباشر عبر الموقع بـ Visa وMastercard — استقبل مدفوعاتك فوراً'],
+      ['📦', 'نظام إدارة منتجات وطلبات متكامل — أضف وعدّل وتتبع كل شيء من لوحة تحكمك'],
+      ['🔐', 'نظام تسجيل دخول آمن للعملاء مع حماية متقدمة وصلاحيات مخصصة'],
+      ['📈', 'تحليلات متقدمة في الوقت الفعلي — تعرف من يزور موقعك وماذا يفعل'],
+      ['��', 'تكامل مع APIs خارجية وقواعد بيانات وأنظمة إدارة المحتوى'],
+      ['🌐', 'نظام خلفي Backend كامل يدعم آلاف المستخدمين المتزامنين بأداء عالٍ']
+    ],
   }
 };
 
@@ -716,6 +765,17 @@ function applyLang(lang) {
   });
   const popularBadge = document.querySelector('.card-popular');
   if (popularBadge) popularBadge.textContent = t['most-popular'];
+
+  // Update package description items
+  const descKeys = ['starter-desc', 'pro-desc', 'elite-desc'];
+  cards.forEach((card, i) => {
+    const descContainer = card.querySelector('.card-desc');
+    if (!descContainer || !t[descKeys[i]]) return;
+    const items = t[descKeys[i]];
+    descContainer.innerHTML = items.map(([icon, text]) =>
+      `<div class="desc-item"><span class="desc-icon">${icon}</span><span>${text}</span></div>`
+    ).join('');
+  });
 
   // Preview steps
   const pfTitles = document.querySelectorAll('.preview-feat h4');
